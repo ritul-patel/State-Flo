@@ -1,36 +1,39 @@
-# StateFlow (Intelligent Workspace Continuity)
+# StateFlow
 
-**SNH-WD-01 · Web Development · StateSync Web: Websites That Resume Themselves**
+**SNH-WD-01 · Web Development · StateSync Web**
 
-StateFlow restores a report workspace after reload or interruption. It saves drafts, report progress, calculator inputs, chart filters, and editor context.
+StateFlow is a report workspace that remembers where you left off. Refresh the page or switch browsers to recover your draft, report step, chart filters, calculator inputs, and editor position.
 
-## Run the demo
+## Run locally
 
-Use Node 22.12+ and npm. From the project folder in PowerShell:
+Use Node.js 22.12+ and npm. From the project folder, run:
 
-```powershell
-npm.cmd ci
-npm.cmd run build
-$env:PORT = '3010'
-npm.cmd run start -w backend
+```bash
+npm ci
+npm run build
+npm run start -w backend
 ```
 
-Open [StateFlow](http://127.0.0.1:3010/) and check [backend health](http://127.0.0.1:3010/health). Open the same full URL in both browsers. Load once online before testing offline refresh. The production build includes the offline Service Worker.
+Open [the workspace](http://127.0.0.1:3001/) and check [backend health](http://127.0.0.1:3001/health). Open the same URL in both browsers. For the offline demo, load the production app online once so its Service Worker can cache it.
 
-## What works
+## Try the demo
 
-- **Document and Report.** Edit a draft and resume the five-step report with fields and progress intact. Download the completed report as text.
-- **Analytics and Calculator.** Preserve the chart, filters, and temporary calculations. Analytics uses sample data.
-- **Local recovery.** IndexedDB keeps saved work through reloads, including while offline. Pending edits replay on reconnect.
-- **Live sync.** In Chrome, choose **Cloud workspace → Create cloud workspace**. In Edge, choose **Cloud workspace**, enter the same access code, and click **Join workspace**. Updates use authorized WebSockets and persisted server revisions. **Resume Workspace** restores the synced interaction context.
-- **Conflicts.** Independent changes merge automatically. If both browsers change the same field, compare both values and choose **Keep my version** or **Use cloud version**.
-- **Inspector and handoff.** Inspect local and cloud revisions, recovery, sync and conflict events. **Device handoff** also supports point-in-time checkpoint transfer.
+1. **Capture work.** Open **Report**, enter a title, and advance to **Analysis** with a draft. Add a note, wait for **Saved on this device**, and refresh. The report opens at the same step.
+2. **Sync and resume.** In the first browser, click **Cloud workspace → Create cloud workspace** and copy the access code. In the second browser, use **Cloud workspace → Join workspace** with that code. Draft edits appear in both browsers. Click **Resume Workspace** to restore the latest synced view and editor context.
+3. **Work offline.** In one browser, use DevTools → **Network → Offline**. Edit **Working draft**, wait for the local save, and refresh. The edit stays pending. Select **No throttling** to reconnect and sync it.
+4. **Resolve a conflict.** Repeat the offline test, but edit **Working draft** differently in the connected browser before reconnecting. Compare the two values and select **Keep my version** or **Use cloud version**. Open **Sync and conflict events** in the **State Inspector** to see what happened.
 
-The frontend uses React, TypeScript, Vite, Zustand and Tailwind. Express serves the frontend, HTTP API and WebSockets from one origin. Server files persist under `backend/.data` by default. Set `STATEFLOW_DATA` to a private persistent directory when hosting. Demo codes expire after 24 hours and grant workspace access without an account. Offline refresh requires localhost or HTTPS after the initial online load.
+## How it works
 
-## Verify and submit
+| Layer             | Implementation                                                                                                                                                   |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Workspace         | React, TypeScript, Vite, Tailwind and Zustand. Includes a five-step report, text export, calculator and analytics with sample data.                              |
+| Local recovery    | IndexedDB stores workspace snapshots and pending edits. A Service Worker caches the production app for offline reloads.                                          |
+| Live sync         | Express validates workspace access codes. WebSockets exchange updates using server revisions, and the backend saves revisions to disk before acknowledging them. |
+| Conflict handling | Independent fields merge automatically. Concurrent changes to the same field require a choice.                                                                   |
 
-Run `npm.cmd test`, `npm.cmd run typecheck`, `npm.cmd run lint`, `npm.cmd run format:check`, and `npm.cmd run build`.
+The demo uses 24-hour workspace access codes. The backend stores data under `backend/.data` by default. Use a private persistent `STATEFLOW_DATA` directory when hosting. Offline refresh requires localhost or HTTPS.
 
-- [Test report](TEST_REPORT.md)
-- [Presentation content](PPT_CONTENT.md)
+## Verification
+
+The production build and 11 automated tests passed. Playwright verified live updates and recovery between independent Chrome and Edge contexts. The participant also passed the core manual workflows. See the [test report](TEST_REPORT.md) and [presentation content](PPT_CONTENT.md).
