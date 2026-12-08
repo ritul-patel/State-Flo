@@ -1,0 +1,5 @@
+{
+  "name": "@stateflow/tests",
+  "private": true,
+  "type": "module"
+}

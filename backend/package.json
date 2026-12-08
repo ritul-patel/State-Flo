@@ -1,0 +1,23 @@
+{
+  "name": "@stateflow/backend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.86.2",
+    "encodeurl": "^2.0.3",
+    "express": "5.1.0",
+    "object-inspect": "^1.14.0",
+    "on-finished": "^2.4.2",
+    "pg": "^8.16.3",
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.2",
+    "@types/pg": "^8.15.6",
+    "@types/ws": "^8.18.1"
+  }
+}
