@@ -1,0 +1,10 @@
+{
+  "name": "@stateflow/statesync-sdk",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "idb": "^8.0.3"
+  }
+}

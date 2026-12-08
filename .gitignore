@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+.vite/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+npm-debug.log*
+.supabase/
+
+backend/.data/
+
+.claude/settings.local.json
